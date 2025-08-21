@@ -1,0 +1,136 @@
+{
+  "qa-r": {
+    "ui_host": "",
+    "cognito": "sa-east-1_NmbGipAEB",
+    "cognito_arn": "arn:aws:cognito-idp:sa-east-1:932181321609:userpool/sa-east-1_NmbGipAEB",
+    "cognito_region": "sa-east-1",
+    "cognito_client_id": "62fb7omduod0elrrkodiav464v",
+    "cognito_identity_pool_id": "sa-east-1:aa707e27-7614-4173-8272-5266f440d50f",
+    "region": "sa-east-1",
+    "vpc_security_gateway": [
+      ""
+    ],
+    "vpc_subnet": [
+      ""
+    ],
+  "username": "root",
+  "password": "cgJgUjoSgKwlLevQEhfRCcrxxRLjFpNu",
+  "database": "railway",
+  "host": "ballast.proxy.rlwy.net",
+  "dialect": "mysql",
+  "port": 54457,
+    "define": {
+      "freezeTableName": true
+    },
+    "dialectOptions": {
+    "connectTimeout": 60000,
+      "decimalNumbers": true
+  },
+  "pool": {
+    "max": 5,
+    "min": 0,
+    "acquire": 30000,
+    "idle": 10000
+    }
+  },
+  "prod": {
+    "ui_host": "",
+    "cognito": "",
+    "cognito_arn": "",
+    "cognito_region": "",
+    "cognito_client_id": "",
+    "cognito_identity_pool_id": "",
+    "region": "",
+    "vpc_security_gateway": [
+      ""
+    ],
+    "vpc_subnet": [
+      ""
+    ],
+    "username": "",
+    "password": "",
+    "database": "",
+    "host": "",
+    "dialect": "",
+    "define": {
+      "freezeTableName": true
+    },
+    "dialectOptions": {
+      "connectTimeout": 4000,
+      "decimalNumbers": true
+    }
+  },
+  "qa-local": {
+    "cognito": "",
+    "cognito_arn": "",
+    "cognito_region": "",
+    "cognito_client_id": "",
+    "cognito_identity_pool_id": "",
+    "region": "",
+    "vpc_security_gateway": [
+      ""
+    ],
+    "vpc_subnet": [
+      ""
+    ],
+    "username": "",
+    "password": "",
+    "database": "",
+    "host": "",
+    "port": 3306,
+    "dialect": "",
+    "define": {
+      "freezeTableName": true
+    },
+    "dialectOptions": {
+      "connectTimeout": 4000,
+      "decimalNumbers": true
+    }
+  },
+  "prod-local": {
+    "cognito": "",
+    "cognito_arn": "",
+    "cognito_region": "",
+    "cognito_client_id": "",
+    "cognito_identity_pool_id": "",
+    "region": "",
+    "vpc_security_gateway": [
+      ""
+    ],
+    "vpc_subnet": [
+      ""
+    ],
+    "username": "",
+    "password": "",
+    "database": "",
+    "host": "",
+    "dialect": "",
+    "define": {
+      "freezeTableName": true
+    },
+    "dialectOptions": {
+      "connectTimeout": 4000,
+      "decimalNumbers": true
+    }
+  },
+  "retry": {
+    "match": [
+      "/ETIMEDOUT/",
+      "/EHOSTUNREACH/",
+      "/ECONNRESET/",
+      "/ECONNREFUSED/",
+      "/ETIMEDOUT/",
+      "/ESOCKETTIMEDOUT/",
+      "/EHOSTUNREACH/",
+      "/EPIPE/",
+      "/EAI_AGAIN/",
+      "/SequelizeConnectionError/",
+      "/SequelizeConnectionRefusedError/",
+      "/SequelizeHostNotFoundError/",
+      "/SequelizeHostNotReachableError/",
+      "/SequelizeInvalidConnectionError/",
+      "/SequelizeConnectionTimedOutError/"
+    ],
+    "max": 5
+  }
+}

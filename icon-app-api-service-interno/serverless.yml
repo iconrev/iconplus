@@ -1,0 +1,102 @@
+service: icon-api-interno
+frameworkVersion: ^3.3.0
+
+custom:
+  CONFIG_DATA: ${file(config/config.json)}
+  webpack:
+    webpackConfig: './webpack.config.js' # Se estiver usando Webpack
+    includeModules:
+      forceExclude:
+        - mysql2
+        - aws-sdk # Exclui o SDK v2 (já disponível no Lambda)
+        - '@aws-sdk/*' # Exclui SDK v3 (se não for usado)
+    packagerOptions:
+      scripts:
+        - npm install --production mysql2
+  tableReportCall: simbiose-reports-${self:provider.stage}
+  snsTopicName: ${self:service}-${self:provider.stage}-topic
+  snsTopicNameDiagnosticoInterno: icon-api-interno-${self:provider.stage}-topic-diagnostico-interno
+  serverless-offline:
+    httpPort: 4446
+    lambdaPort: 3003
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  stage: ${opt:stage, 'icon'}
+  timeout: 20
+  region: ${file(./config.yml):region}
+  lambdaHashingVersion: "20201221"
+  environment:
+    NODE_ENV: ${self:provider.stage}
+    COGNITO_USER_POOL_ID: ${file(/home/sandro/Documentos/omie-progresso/icon-app-api-service-interno/config/config.json):qa-r.cognito}
+    COGNITO_USER_POOL_ARN: ${file(/home/sandro/Documentos/omie-progresso/icon-app-api-service-interno/config/config.json):qa-r.cognito_arn}
+    COGNITO_USER_POOL_REGION: ${file(/home/sandro/Documentos/omie-progresso/icon-app-api-service-interno/config/config.json):qa-r.cognito_region}
+    COGNITO_CLIENT_ID: ${file(/home/sandro/Documentos/omie-progresso/icon-app-api-service-interno/config/config.json):qa-r.cognito_client_id}
+    COGNITO_IDENTITY_POOL_ID: ${file(/home/sandro/Documentos/omie-progresso/icon-app-api-service-interno/config/config.json):qa-r.cognito_identity_pool_id}
+    TABLE_REPORTS_CALL: ${self:custom.tableReportCall}
+    SNS_REPORTS_DIAGNOSTICO:
+      Fn::Join:
+        - ""
+        - - "arn:aws:sns:${self:provider.region}:"
+          - { Ref: "AWS::AccountId" }
+          - ":${self:custom.snsTopicNameDiagnosticoInterno}"
+  iamRoleStatements:
+    - Effect: Allow
+      Action:
+        - cognito-idp:*
+      Resource: "*"
+
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:Query
+            - dynamodb:Scan
+            - dynamodb:GetItem
+            - dynamodb:PutItem
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+          Resource: "arn:aws:dynamodb:*:*:table/*"
+        - Effect: Allow
+          Action:
+            - SNS:*
+          Resource: "*"
+
+
+
+
+
+plugins:
+  # - serverless-offline
+  # - serverless-plugin-warmup
+  - serverless-prune-plugin
+  - serverless-disable-functions
+  - serverless-webpack
+
+functions:
+  - ${file(resources/functions.yml)}
+
+package:
+  individually: true
+  exclude:
+    - node_modules/** # Exclui todos os node_modules
+    - node_modules/aws-sdk/** # Exclui o SDK local (usaremos o fornecido pelo Lambda)
+    - node_modules/aws-sdk/**
+    - node_modules/@aws-sdk/**
+    - tests/**
+    - .git/**
+    - .github/**
+    - .vscode/**
+    - .serverless/**
+    - .idea/**
+
+  include:
+    - functions/**
+    - services/**
+    - config/**
+    - 'config.js'
+    - 'config/config.json'
+    - 'models/**'
+
