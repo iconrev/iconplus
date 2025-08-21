@@ -116,3 +116,5 @@ dist
 
 localFiles/
 .vscode/tasks.json
+*.tar.gz
+*.zip
